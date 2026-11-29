@@ -1,0 +1,12 @@
+{
+  "XAUUSD": {"ticker": "GC=F",     "category": "METALS"},
+  "XAGUSD": {"ticker": "SI=F",     "category": "METALS"},
+  "BTCUSD": {"ticker": "BTC-USD",  "category": "CRYPTO"},
+  "ETHUSD": {"ticker": "ETH-USD",  "category": "CRYPTO"},
+  "EURUSD": {"ticker": "EURUSD=X", "category": "FOREX"},
+  "GBPUSD": {"ticker": "GBPUSD=X", "category": "FOREX"},
+  "USDJPY": {"ticker": "USDJPY=X", "category": "FOREX"},
+  "US500":  {"ticker": "ES=F",     "category": "INDICES"},
+  "US100":  {"ticker": "NQ=F",     "category": "INDICES"},
+  "USOIL":  {"ticker": "CL=F",     "category": "ENERGY"}
+}
