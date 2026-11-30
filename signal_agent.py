@@ -29,8 +29,14 @@ def ts(t: int) -> str:
     return datetime.fromtimestamp(int(t), tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
 
 
-def analyze_symbol(sym, cat, frames, t_ref, rr):
-    """frames: {'D1','H4','H1','M15'} -> DataFrame. Повертає dict з рішенням."""
+DEFAULT_OPTS = {"entry_mode": "market", "tp_mode": "struct", "session": False, "vol_min": 0.0,
+                "to_utc": lambda t: t}
+
+
+def analyze_symbol(sym, cat, frames, t_ref, rr, opts=None):
+    """frames: {'D1','H4','H1','M15'} -> DataFrame. Повертає dict з рішенням.
+    opts: entry_mode (market|retest|fib50), tp_mode (struct|fixed), session (bool), vol_min, to_utc(t)."""
+    o = {**DEFAULT_OPTS, **(opts or {})}
     S = {tf: sc.build_state(df) for tf, df in frames.items()}
     idx = {}
     for tf, st in S.items():
@@ -76,13 +82,33 @@ def analyze_symbol(sym, cat, frames, t_ref, rr):
                    trigger_level=float(lvl) if np.isfinite(lvl) else None)
         return row
 
-    lv = sc.trade_levels(d, price, s15, i15, rr=rr)
+    ev = i15 if (s15.bos[i15] == d and s15.bos[i15 - 1] != d) else i15 - 1
+    if o["session"] and cat in sc.SESSION_CATEGORIES and not sc.in_session(o["to_utc"](float(s15.t[i15]) + 900)):
+        row.update(signal="NO TRADE", grade="-", reason="поза сесією Лондон/Нью-Йорк (07–20 UTC)")
+        return row
+    if o["vol_min"] and not (np.isfinite(s15.atr_rel[i15]) and s15.atr_rel[i15] >= o["vol_min"]):
+        row.update(signal="NO TRADE", grade="-", reason="низька волатильність (ATR M15 нижче порогу)")
+        return row
+
+    L = sc.pullback_entry(o["entry_mode"], d, s15, ev, i15)
+    limit = L is not None and ((L < price) if d > 0 else (L > price))
+    entry = L if limit else price
+    lv = sc.trade_levels(d, entry, s15, ev, rr=rr)
     if lv is None:
         row.update(signal="NO TRADE", grade="-", reason="ризик (SL) поза допустимим діапазоном 1–3 ATR(M15)")
         return row
+    if o["tp_mode"] == "struct":
+        R1, R2 = sc.structural_targets(d, entry, lv["risk"], S["H1"], idx["H1"], S["H4"], idx["H4"])
+        sc.set_targets(lv, d, R1, R2)
+    if limit:
+        ran = float(s15.h[ev:i15 + 1].max()) >= lv["tps"][0] if d > 0 else float(s15.l[ev:i15 + 1].min()) <= lv["tps"][0]
+        if ran:
+            row.update(signal="NO TRADE", grade="-", reason="рух до TP1 уже відбувся без відкату")
+            return row
     grade = "A+" if (h1_ok and d1_ok) else "A" if h1_ok else "B"
     row.update(signal=side, grade=grade, entry=lv["entry"], sl=lv["sl"], tps=lv["tps"],
-               risk=lv["risk"], atr_m15=lv["atr"], rr=lv["rr"],
+               risk=lv["risk"], atr_m15=lv["atr"], rr=lv["rr"], order="LIMIT" if limit else "MARKET",
+               valid_bars=sc.LIMIT_VALID_BARS if limit else 0,
                reason=("H4+H1" if h1_ok else "H4 + H1(MA)") + (" + D1" if d1_ok else "") + " + свіжий M15 BOS")
     return row
 
@@ -105,7 +131,8 @@ def scan(data_dir, cats, rr, only_symbol=None):
             if latest - int(m15.time.iloc[-1]) > STALE_SYMBOL_SEC:
                 continue
             frames = {tf: data[tf][sym] for tf in ("D1", "H4", "H1", "M15")}
-            r = analyze_symbol(sym, cat, frames, t_ref, rr)
+            r = analyze_symbol(sym, cat, frames, t_ref, rr,
+                               {"session": True, "to_utc": sc.server_to_utc})  # CSV з MT5: час сервера -> UTC
             r["data_end"] = ts(latest)
             r["stale_data"] = stale_data
             out.append(r)
@@ -115,7 +142,7 @@ def scan(data_dir, cats, rr, only_symbol=None):
 def line(r):
     if r["signal"] in ("LONG", "SHORT"):
         tp = " / ".join(fmt(x) for x in r["tps"])
-        return (f"| **{r['signal']}** {r['grade']} | {r['symbol']} ({r['category']}) | {fmt(r['entry'])} | {fmt(r['sl'])} | "
+        return (f"| **{r['signal']}** {r['grade']} {r.get('order', '')} | {r['symbol']} ({r['category']}) | {fmt(r['entry'])} | {fmt(r['sl'])} | "
                 f"{tp} | {r['score']} | {r['reason']} |")
     return f"| {r['signal']} | {r['symbol']} ({r['category']}) | — | — | — | {r.get('score', 0)} | {r.get('reason', '')} |"
 
@@ -164,7 +191,7 @@ def main():
         L += [line(r) for r in wait[:10]]
     L += ["", "## Обмеження",
           "- Аналіз без відправки ордерів. Score — внутрішній бал правил, не ймовірність прибутку.",
-          "- SL = за останнім M15 swing ± 0.2 ATR (в межах 1–3 ATR M15); TP = 1.5R / 3R.",
+          "- SL = за останнім M15 swing ± 0.2 ATR (в межах 1–3 ATR M15); TP1/TP2 за найближчими H1/H4 swing (запасні 1.5R/3R); 50% закрити на TP1 і SL у беззбиток.",
           "- Спред/комісія, новини, ліквідність та ризик-менеджмент (≤1% на угоду) — на тобі.",
           "- Бектест (backtest_agent.py) охоплює лише ~1–2 тижні історії в CSV — статистично слабкий."]
     report = "\n".join(L) + "\n"

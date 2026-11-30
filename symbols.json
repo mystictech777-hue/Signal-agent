@@ -1,12 +1,12 @@
 {
-  "XAUUSD": {"ticker": "GC=F",     "category": "METALS"},
-  "XAGUSD": {"ticker": "SI=F",     "category": "METALS"},
-  "BTCUSD": {"ticker": "BTC-USD",  "category": "CRYPTO"},
-  "ETHUSD": {"ticker": "ETH-USD",  "category": "CRYPTO"},
-  "EURUSD": {"ticker": "EURUSD=X", "category": "FOREX"},
-  "GBPUSD": {"ticker": "GBPUSD=X", "category": "FOREX"},
-  "USDJPY": {"ticker": "USDJPY=X", "category": "FOREX"},
-  "US500":  {"ticker": "ES=F",     "category": "INDICES"},
-  "US100":  {"ticker": "NQ=F",     "category": "INDICES"},
-  "USOIL":  {"ticker": "CL=F",     "category": "ENERGY"}
+  "XAUUSD": {"ticker": "GC=F",     "category": "METALS",  "currencies": ["USD"], "session": true},
+  "XAGUSD": {"ticker": "SI=F",     "category": "METALS",  "currencies": ["USD"], "session": true},
+  "BTCUSD": {"ticker": "BTC-USD",  "category": "CRYPTO",  "currencies": ["USD"], "session": false},
+  "ETHUSD": {"ticker": "ETH-USD",  "category": "CRYPTO",  "currencies": ["USD"], "session": false},
+  "EURUSD": {"ticker": "EURUSD=X", "category": "FOREX",   "currencies": ["EUR", "USD"], "session": true},
+  "GBPUSD": {"ticker": "GBPUSD=X", "category": "FOREX",   "currencies": ["GBP", "USD"], "session": true},
+  "USDJPY": {"ticker": "USDJPY=X", "category": "FOREX",   "currencies": ["USD", "JPY"], "session": true},
+  "US500":  {"ticker": "ES=F",     "category": "INDICES", "currencies": ["USD"], "session": false},
+  "US100":  {"ticker": "NQ=F",     "category": "INDICES", "currencies": ["USD"], "session": false},
+  "USOIL":  {"ticker": "CL=F",     "category": "ENERGY",  "currencies": ["USD"], "session": false}
 }
