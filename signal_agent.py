@@ -29,7 +29,7 @@ def ts(t: int) -> str:
     return datetime.fromtimestamp(int(t), tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
 
 
-DEFAULT_OPTS = {"entry_mode": "market", "tp_mode": "struct", "session": False, "vol_min": 0.0,
+DEFAULT_OPTS = {"entry_mode": "market", "tp_mode": "liq", "session": False, "vol_min": 0.0, "ext_max": 0.0,
                 "to_utc": lambda t: t}
 
 
@@ -90,6 +90,17 @@ def analyze_symbol(sym, cat, frames, t_ref, rr, opts=None):
         row.update(signal="NO TRADE", grade="-", reason="низька волатильність (ATR M15 нижче порогу)")
         return row
 
+    # розтягнутість: на скільки ATR(H1) ціна відійшла від SMA20(H1) у бік сигналу; позиція в діапазоні H4
+    h1s, h4s_ = S["H1"], S["H4"]
+    sma20 = float(h1s.c[max(0, idx["H1"] - 19):idx["H1"] + 1].mean()); atr1 = float(h1s.atr[idx["H1"]])
+    ext = (price - sma20) * d / atr1 if np.isfinite(atr1) and atr1 > 0 else float("nan")
+    r_hi = float(h4s_.h[max(0, idx["H4"] - 59):idx["H4"] + 1].max()); r_lo = float(h4s_.l[max(0, idx["H4"] - 59):idx["H4"] + 1].min())
+    range_pos = (price - r_lo) / (r_hi - r_lo) if r_hi > r_lo else float("nan")
+    if o["ext_max"] and np.isfinite(ext) and ext > o["ext_max"]:
+        row.update(signal="NO TRADE", grade="-", ext_atr=ext, range_pos=range_pos,
+                   reason=f"ціна розтягнута: {ext:.1f} ATR(H1) від SMA20 (ліміт {o['ext_max']}) — вхід був би запізнілий")
+        return row
+
     L = sc.pullback_entry(o["entry_mode"], d, s15, ev, i15)
     limit = L is not None and ((L < price) if d > 0 else (L > price))
     entry = L if limit else price
@@ -97,9 +108,20 @@ def analyze_symbol(sym, cat, frames, t_ref, rr, opts=None):
     if lv is None:
         row.update(signal="NO TRADE", grade="-", reason="ризик (SL) поза допустимим діапазоном 1–3 ATR(M15)")
         return row
-    if o["tp_mode"] == "struct":
+    if o["tp_mode"] in ("liq", "liqF"):
+        levels = sc.liquidity_levels(d, entry, S["H1"], idx["H1"], S["H4"], idx["H4"], S["D1"], idx["D1"])
+        tg = sc.liquidity_targets(d, entry, lv["risk"], float(S["H1"].atr[idx["H1"]]), levels,
+                                  strict=(o["tp_mode"] == "liq"))
+        if tg is None:
+            row.update(signal="NO TRADE", grade="-", ext_atr=ext, range_pos=range_pos,
+                       reason="мало простору: найближча зона ліквідності ближче 1R (або її немає) — вхід під самою ціллю")
+            return row
+        sc.set_liq_targets(lv, tg)
+    elif o["tp_mode"] == "struct":
         R1, R2 = sc.structural_targets(d, entry, lv["risk"], S["H1"], idx["H1"], S["H4"], idx["H4"])
         sc.set_targets(lv, d, R1, R2)
+    elif o["tp_mode"] == "fixed12":      # вищий вінрейт, менший R на угоду: TP1 = 1R, TP2 = 2R
+        sc.set_targets(lv, d, 1.0, 2.0)
     if limit:
         ran = float(s15.h[ev:i15 + 1].max()) >= lv["tps"][0] if d > 0 else float(s15.l[ev:i15 + 1].min()) <= lv["tps"][0]
         if ran:
@@ -107,7 +129,7 @@ def analyze_symbol(sym, cat, frames, t_ref, rr, opts=None):
             return row
     grade = "A+" if (h1_ok and d1_ok) else "A" if h1_ok else "B"
     row.update(signal=side, grade=grade, entry=lv["entry"], sl=lv["sl"], tps=lv["tps"],
-               risk=lv["risk"], atr_m15=lv["atr"], rr=lv["rr"], order="LIMIT" if limit else "MARKET",
+               risk=lv["risk"], atr_m15=lv["atr"], rr=lv["rr"], tp_labels=lv.get("tp_labels"), single=lv.get("single", False), ext_atr=ext, range_pos=range_pos, order="LIMIT" if limit else "MARKET",
                valid_bars=sc.LIMIT_VALID_BARS if limit else 0,
                reason=("H4+H1" if h1_ok else "H4 + H1(MA)") + (" + D1" if d1_ok else "") + " + свіжий M15 BOS")
     return row
@@ -132,7 +154,7 @@ def scan(data_dir, cats, rr, only_symbol=None):
                 continue
             frames = {tf: data[tf][sym] for tf in ("D1", "H4", "H1", "M15")}
             r = analyze_symbol(sym, cat, frames, t_ref, rr,
-                               {"session": True, "to_utc": sc.server_to_utc})  # CSV з MT5: час сервера -> UTC
+                               {"session": True, "ext_max": 1.5, "to_utc": sc.server_to_utc})  # CSV з MT5: час сервера -> UTC
             r["data_end"] = ts(latest)
             r["stale_data"] = stale_data
             out.append(r)

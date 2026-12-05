@@ -2,7 +2,7 @@
 
 Змінні середовища: TELEGRAM_TOKEN, TELEGRAM_CHAT_ID (обов'язково для відправки),
 MIN_GRADE (B|A|A+, за замовчуванням A), COOLDOWN_HOURS (4), ENTRY_MODE (market|retest|fib50, market),
-VOL_MIN (поріг ATR відносно медіани, 0 = вимкнено).
+VOL_MIN (поріг ATR відносно медіани, 0 = вимкнено), EXT_MAX (1.5; 0 = вимкнено), TP_MODE (liq | liqF | struct | fixed12).
 Аргументи: --dry-run (лише друк), --test (тестове повідомлення в Telegram).
 """
 from __future__ import annotations
@@ -11,6 +11,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
 import signal_core as sc
+import tracker
+import strategy2
+import strategies_ext as sx
 from signal_agent import analyze_symbol, fmt
 
 ROOT = Path(__file__).parent
@@ -19,6 +22,8 @@ CLOSED_AFTER_SEC = 3 * 3600  # ринок закритий, якщо остан�
 CAL_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 NEWS_BEFORE, NEWS_AFTER = 30 * 60, 15 * 60   # не торгувати за 30 хв до і 15 хв після важливої новини
 LOG_KEEP = 300
+STRAT_NAME = {"S2": strategy2.NAME, **sx.NAMES}
+EXTRA_COOLDOWN_H = {"S2": 8, "S3": 4, "S4": 8, "S5": 4}
 
 
 def fetch(ticker: str, interval: str, period: str):
@@ -45,6 +50,8 @@ def to_frame(df: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame({"time": t.astype("int64"), "open": df["Open"].to_numpy(float),
                         "high": df["High"].to_numpy(float), "low": df["Low"].to_numpy(float),
                         "close": df["Close"].to_numpy(float)})
+    if "Volume" in df.columns:
+        out["volume"] = df["Volume"].fillna(0).to_numpy(float)
     return out.dropna().drop_duplicates("time").sort_values("time").reset_index(drop=True)
 
 
@@ -61,6 +68,29 @@ def get_frames(ticker: str):
         return None
     h1f = to_frame(h1)
     return {"M15": to_frame(m15), "H1": h1f, "H4": resample_h4(h1f), "D1": to_frame(d1)}
+
+
+def update_log(log: list, name: str, m15: pd.DataFrame, dry: bool) -> None:
+    """Перевіряє відкриті сигнали по символу на нових M15-свічках; при завершенні — запис і повідомлення."""
+    for x in log:
+        if x.get("symbol") != name or "R" in x or x.get("order") == "LIMIT":
+            continue
+        bar_t = x.get("bar_t") or (int(x["t"]) // 900) * 900
+        sub = m15[m15["time"] >= bar_t]
+        bars = list(zip(sub["time"].astype(int), sub["high"], sub["low"], sub["close"]))
+        res = tracker.resolve(x, bars)
+        if not res:
+            continue
+        x.update(res); x["done_t"] = int(time.time())
+        st = tracker.stats(log, x.get('strat', 'S1'))
+        icon = "✅" if res["R"] > 0 else "❌"
+        tag = f"[{x['strat']} експеримент] " if x.get("strat", "S1") != "S1" else ""
+        text = (f"{icon} {tag}{name} {x['side']} {x.get('grade', '')}: {res['res']} ({res['R']:+.2f}R)\n"
+                f"Зведено{' ' + x['strat'] if tag else ''}: {st['n']} угод, win {st['win']}%, середній R {st['avgR']:+.2f}, сума {st['sumR']:+.2f}R, "
+                f"відкритих {st['open']}\n(без спреду/комісії; беззбиток після TP1 враховано)")
+        print("  результат:", text.replace("\n", " | "))
+        if not dry:
+            send_telegram(text)
 
 
 def load_calendar():
@@ -105,12 +135,22 @@ def message(r: dict, ticker: str, news=(None,), calendar_ok=True) -> str:
     rr1, rr2 = r["rr"]
     order = ("Лімітний ордер, діє ~2 год; скасуй, якщо ціна дійде до TP1 без входу"
              if r.get("order") == "LIMIT" else "Вхід за ринком (закриття M15)")
-    lines = [f"{icon} {r['signal']} {r['grade']} — {r['symbol']}",
+    lab = r.get("tp_labels") or [None, None]
+    single = bool(r.get("single"))
+    t1 = f"TP1: {fmt(r['tps'][0])}  (+{rr1:.1f}R" + (f", {lab[0]})" if lab[0] else ")")
+    t1 += " — закрити всю позицію (єдина ціль)" if single else " — закрити 50% і SL у беззбиток"
+    head = f"🧪 {r['grade']} експериментальна ({STRAT_NAME.get(r['grade'], '')}) " if r.get("grade") in STRAT_NAME else ""
+    lines = [f"{head}{icon} {r['signal']} {r['grade']} — {r['symbol']}",
              f"Entry: {fmt(r['entry'])}  ({order})",
-             f"SL: {fmt(r['sl'])}  (ризик {fmt(risk)})",
-             f"TP1: {fmt(r['tps'][0])}  (+{rr1:.1f}R) — закрити 50% і SL у беззбиток",
-             f"TP2: {fmt(r['tps'][1])}  (+{rr2:.1f}R) — решта",
-             f"Score: {r['score']} | {r['reason']}"]
+             f"SL: {fmt(r['sl'])}  (ризик {fmt(risk)})", t1]
+    if not single:
+        lines.append(f"TP2: {fmt(r['tps'][1])}  (+{rr2:.1f}R" + (f", {lab[1]})" if lab[1] else ")") + " — решта")
+    if r.get("grade") in STRAT_NAME:
+        lines += [f"{r['reason']}",
+                  "Бектест цієї стратегії: ≈0R після витрат (переваги не доведено) — ризик ≤0.5%."]
+    else:
+        lines += [f"Score: {r['score']} | {r['reason']}",
+                  f"Розтягнутість: {r['ext_atr']:.1f} ATR(H1) від SMA20 | позиція в діапазоні H4: {r['range_pos'] * 100:.0f}%"]
     if news and news[0] == "soon":
         lines.append(f"⚠️ Важлива новина через {news[2]} хв: {news[1]} — угоду краще не тримати через неї.")
     if not calendar_ok:
@@ -130,6 +170,60 @@ def send_telegram(text: str) -> bool:
     return resp.ok
 
 
+def run_extra(name, cfg, frames, latest, now, calendar, state, log, dry, enabled):
+    """Додаткові стратегії S2–S5 (окремі cooldown-ключі, журнал і статистика, мітка «експериментальна»)."""
+    ctx = None
+    for strat in enabled:
+        try:
+            if strat == "S2":
+                r = strategy2.analyze_s2(name, cfg["category"], frames, latest)
+                if r["signal"] not in ("LONG", "SHORT"):
+                    print(f"{name} [S2]: {r['signal']} | {r.get('reason', '')}"); continue
+                atr_ref = r["atr_h1"]; lo, hi = 0.5, 3.0; hold = 192; rr = strategy2.RR
+            else:
+                if ctx is None:
+                    ctx = sx.Ctx(frames)
+                if strat == "S4" and not ctx.has_vol:
+                    continue
+                i = sc.completed_count(ctx.s15, "M15", now) - 1
+                i1, i4 = ctx.map_tf(now)
+                if i < 80 or i1 < 60 or i4 < 60:
+                    continue
+                sg = sx.signal(strat, ctx, i, i1, i4)
+                if not sg:
+                    print(f"{name} [{strat}]: немає сетапу"); continue
+                if cfg.get("session") and not sc.in_session(float(now)):
+                    print(f"{name} [{strat}]: поза сесією"); continue
+                r = {"symbol": name, "signal": sg["side"], "grade": strat, "entry": sg["entry"], "sl": sg["sl"],
+                     "risk": sg["risk"], "reason": sg["reason"]}
+                atr_ref = sg["atr15"]; lo, hi = 0.5, 4.5; hold = 96; rr = sx.RR[strat]
+            print(f"{name} [{strat}]: {r['signal']} | {r.get('reason', '')}")
+            key = f"{strat}|{name}|{r['signal']}"
+            if now - state.get(key, 0) < EXTRA_COOLDOWN_H[strat] * 3600:
+                continue
+            d = 1 if r["signal"] == "LONG" else -1
+            entry = float(frames["M15"]["close"].iloc[-1])             # ринковий вхід за останньою ціною
+            risk = (entry - r["sl"]) * d
+            if risk <= 0 or risk < lo * atr_ref or risk > hi * atr_ref:
+                print(f"  {name} [{strat}]: ціна вже пішла — ризик поза межами"); continue
+            r.update(entry=entry, risk=risk, tps=[entry + d * rr * risk] * 2, rr=[rr, rr], tp_labels=[f"{rr:g}R лімітом", None],
+                     single=True, order="MARKET", score=0, ext_atr=0.0, range_pos=0.0)
+            news = news_status(calendar, set(cfg.get("currencies", ["USD"])), now)
+            if news[0] == "block":
+                print(f"  {name} [{strat}]: пропущено — вікно новини ({news[1]})"); continue
+            text = message(r, cfg["ticker"], news, calendar_ok=calendar is not None)
+            if dry:
+                print(text)
+            elif send_telegram(text):
+                state[key] = now
+                log.append({"t": int(now), "strat": strat, "symbol": name, "side": r["signal"], "grade": strat, "order": "MARKET",
+                            "bar_t": latest, "score": 0, "ext": 0, "pos": 0, "entry": round(entry, 5), "sl": round(r["sl"], 5),
+                            "tp1": round(r["tps"][0], 5), "tp2": None, "single": True, "hold": hold})
+                del log[:-LOG_KEEP]
+        except Exception as ex:
+            print(f"  {name} [{strat}] помилка: {ex}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -147,15 +241,21 @@ def main():
     calendar = load_calendar()
     entry_mode = os.environ.get("ENTRY_MODE", "market")      # market | retest | fib50 (market краще за бектестом)
     vol_min = float(os.environ.get("VOL_MIN", "0"))          # 0 = вимкнено
+    tp_mode = os.environ.get("TP_MODE", "liq")                # liq (зони ліквідності, строго) | liqF | struct | fixed12
+    ext_max = float(os.environ.get("EXT_MAX", "1.5"))        # макс. розтягнутість від SMA20 H1 в ATR; 0 = вимкнено
     log = state.setdefault("_log", [])
+    enabled = [x.strip() for x in os.environ.get("EXTRA_STRATS", "S2,S3,S4,S5").split(",") if x.strip() in STRAT_NAME]
     for name, cfg in symbols.items():
         frames = get_frames(cfg["ticker"])
         if not frames:
             print(f"{name}: немає даних"); continue
+        update_log(log, name, frames["M15"], a.dry_run)
         latest = int(frames["M15"]["time"].iloc[-1])
         if now - latest > CLOSED_AFTER_SEC:
             print(f"{name}: ринок закритий (остання свічка {(now - latest) / 3600:.1f} год тому)"); continue
-        opts = {"entry_mode": entry_mode, "tp_mode": "struct", "vol_min": vol_min,
+        if enabled:
+            run_extra(name, cfg, frames, latest, now, calendar, state, log, a.dry_run, enabled)
+        opts = {"entry_mode": entry_mode, "tp_mode": tp_mode, "vol_min": vol_min, "ext_max": ext_max,
                 "session": bool(cfg.get("session", False))}
         r = analyze_symbol(name, cfg["category"], frames, latest, sc.RR_DEFAULT, opts)
         print(f"{name}: {r['signal']} {r.get('grade', '')} | {r.get('reason', '')}")
@@ -173,8 +273,11 @@ def main():
         elif send_telegram(text):
             state[key] = now
             log.append({"t": int(now), "symbol": name, "side": r["signal"], "grade": r["grade"],
-                        "order": r.get("order"), "entry": round(r["entry"], 5), "sl": round(r["sl"], 5),
-                        "tp1": round(r["tps"][0], 5), "tp2": round(r["tps"][1], 5)})
+                        "order": r.get("order"), "bar_t": latest, "score": r["score"],
+                        "ext": round(float(r["ext_atr"]), 2), "pos": round(float(r["range_pos"]), 2),
+                        "entry": round(r["entry"], 5), "sl": round(r["sl"], 5),
+                        "tp1": round(r["tps"][0], 5),
+                        "tp2": None if r.get("single") else round(r["tps"][1], 5), "single": bool(r.get("single"))})
             del log[:-LOG_KEEP]
     if not a.dry_run:
         state_path.write_text(json.dumps(state, indent=1, ensure_ascii=False))

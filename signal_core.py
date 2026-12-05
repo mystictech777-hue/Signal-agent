@@ -212,6 +212,70 @@ def set_targets(lv: dict, d: int, R1: float, R2: float) -> dict:
     return lv
 
 
+def liquidity_levels(d: int, entry: float, s1: TFState, i1: int, s4: TFState, i4: int,
+                     sd: TFState, idd: int):
+    """Зони ліквідності за напрямком угоди (вище входу для лонга, нижче для шорта), від найближчої:
+    хай/лоу вчорашнього дня, хай/лоу 5 днів, swing H4, рівні рівних максимумів/мінімумів H1 (EQH/EQL)."""
+    atr1 = float(s1.atr[i1])
+    if not np.isfinite(atr1) or atr1 <= 0:
+        return []
+    kind = "hi" if d > 0 else "lo"
+    lv = []
+    if idd >= 5:
+        if d > 0:
+            lv += [(float(sd.h[idd]), "PDH (хай вчора)"), (float(sd.h[idd - 4:idd + 1].max()), "хай 5 днів")]
+        else:
+            lv += [(float(sd.l[idd]), "PDL (лоу вчора)"), (float(sd.l[idd - 4:idd + 1].min()), "лоу 5 днів")]
+    lv += [(float(p), "swing H4") for p in swing_levels(s4, i4, kind, 30)]
+    px = np.sort(swing_levels(s1, i1, kind, 40))
+    tol, a = 0.15 * atr1, 0
+    while a < len(px):
+        b = a
+        while b + 1 < len(px) and px[b + 1] - px[b] <= tol:
+            b += 1
+        if b > a:
+            lv.append((float(px[b] if d > 0 else px[a]), "EQH H1" if d > 0 else "EQL H1"))
+        a = b + 1
+    lv = sorted(((p, l) for p, l in lv if (p - entry) * d > 0), key=lambda x: (x[0] - entry) * d)
+    out = []
+    for p, l in lv:                     # зливаємо рівні ближче 0.1 ATR(H1)
+        if out and abs(p - out[-1][0]) < 0.1 * atr1:
+            if l.startswith(("PD", "хай 5", "лоу 5")) and not out[-1][1].startswith(("PD", "хай 5", "лоу 5")):
+                out[-1] = (out[-1][0], l)
+            continue
+        out.append((p, l))
+    return out
+
+
+def liquidity_targets(d: int, entry: float, risk: float, atr1: float, levels: list,
+                      min_room=1.0, cap_r=8.0, strict=True):
+    """TP1 — найближча зона ліквідності з простором ≥ min_room·R (TP трохи ДО рівня, 0.1 ATR H1);
+    strict: якщо найближча зона ближче min_room — угоди немає (мало простору). TP2 — наступна зона
+    ≥ TP1+0.5R і ≤ cap_r; якщо немає — єдина ціль. Повертає dict або None."""
+    buf = 0.1 * atr1
+    cand = sorted((((p - entry) * d - buf) / risk, p - d * buf, l) for p, l in levels if (p - entry) * d - buf > 0)
+    if not cand:
+        return None
+    if strict and cand[0][0] < min_room:
+        return None
+    ok = [c for c in cand if c[0] >= min_room]
+    if not ok:
+        return None
+    t1 = ok[0]
+    rest = [c for c in cand if c[0] >= t1[0] + 0.5 and c[0] <= cap_r]
+    t2 = rest[0] if rest else None
+    return {"R1": t1[0], "tp1": t1[1], "l1": t1[2],
+            "R2": t2[0] if t2 else t1[0], "tp2": t2[1] if t2 else t1[1], "l2": t2[2] if t2 else None}
+
+
+def set_liq_targets(lv: dict, tg: dict) -> dict:
+    lv["rr"] = [tg["R1"], tg["R2"]]
+    lv["tps"] = [tg["tp1"], tg["tp2"]]
+    lv["tp_labels"] = [tg["l1"], tg["l2"]]
+    lv["single"] = tg["l2"] is None
+    return lv
+
+
 # ---- Набір правил (варіанти фільтрів) ---------------------------------------
 def rule_ok(rule: str, d: int, d1, h4, h1, m15) -> bool:
     """d1/h4/h1/m15 = (state, idx). d — напрямок +1/-1. M15 BOS перевіряється окремо."""
