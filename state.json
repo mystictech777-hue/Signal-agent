@@ -158,6 +158,22 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796515036,
+   "symbol": "SOLUSD",
+   "side": "SHORT",
+   "grade": "B",
+   "order": "MARKET",
+   "bar_t": 1796514300,
+   "score": 75,
+   "ext": -0.0,
+   "pos": 0.19,
+   "entry": 56.27,
+   "sl": 57.66514,
+   "tp1": 54.26647,
+   "tp2": 52.30986,
+   "single": false
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -167,5 +183,6 @@
  "S2|LTCUSD|SHORT": 1796491973.471192,
  "S4|DASHUSD|LONG": 1796506960.223781,
  "S4|BTCUSD|SHORT": 1796512468.2777503,
- "S5|BTCUSD|SHORT": 1796512468.2777503
+ "S5|BTCUSD|SHORT": 1796512468.2777503,
+ "SOLUSD|SHORT": 1796515036.7770543
 }
