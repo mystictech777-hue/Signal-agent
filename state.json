@@ -286,6 +286,24 @@
    "res": "TP1 (єдина ціль)",
    "R": 1.5,
    "done_t": 1796561312
+  },
+  {
+   "t": 1796587349,
+   "strat": "S4",
+   "symbol": "XRPUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796587200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 0.7741,
+   "sl": 0.76538,
+   "tp1": 0.78718,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -299,5 +317,5 @@
  "SOLUSD|SHORT": 1796515036.7770543,
  "S3|DASHUSD|SHORT": 1796518539.5590656,
  "S4|SOLUSD|LONG": 1796544738.105401,
- "S4|XRPUSD|LONG": 1796544738.105401
+ "S4|XRPUSD|LONG": 1796587349.8618586
 }
