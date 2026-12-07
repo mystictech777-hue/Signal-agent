@@ -345,7 +345,10 @@
    "tp1": 30.54675,
    "tp2": null,
    "single": true,
-   "hold": 96
+   "hold": 96,
+   "res": "TP1 (єдина ціль)",
+   "R": 1.5,
+   "done_t": 1796636616
   },
   {
    "t": 1796624887,
@@ -363,6 +366,63 @@
    "tp1": 0.81296,
    "tp2": null,
    "single": true,
+   "hold": 96,
+   "res": "TP1 (єдина ціль)",
+   "R": 1.5,
+   "done_t": 1796636614
+  },
+  {
+   "t": 1796636598,
+   "strat": "S4",
+   "symbol": "US500",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796635800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 7316.75,
+   "sl": 7289.87679,
+   "tp1": 7357.05982,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1796636598,
+   "strat": "S4",
+   "symbol": "US100",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796635800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 26922.5,
+   "sl": 26789.16786,
+   "tp1": 27122.49821,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1796636598,
+   "strat": "S4",
+   "symbol": "USOIL",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796635800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 83.85,
+   "sl": 84.89086,
+   "tp1": 82.28871,
+   "tp2": null,
+   "single": true,
    "hold": 96
   }
  ],
@@ -377,5 +437,8 @@
  "SOLUSD|SHORT": 1796515036.7770543,
  "S3|DASHUSD|SHORT": 1796518539.5590656,
  "S4|SOLUSD|LONG": 1796611446.932702,
- "S4|XRPUSD|LONG": 1796624887.7788007
+ "S4|XRPUSD|LONG": 1796624887.7788007,
+ "S4|US500|LONG": 1796636598.882195,
+ "S4|US100|LONG": 1796636598.882195,
+ "S4|USOIL|SHORT": 1796636598.882195
 }
