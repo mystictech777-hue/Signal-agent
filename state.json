@@ -387,7 +387,10 @@
    "tp1": 7357.05982,
    "tp2": null,
    "single": true,
-   "hold": 96
+   "hold": 96,
+   "res": "SL",
+   "R": -1.0,
+   "done_t": 1796648313
   },
   {
    "t": 1796636598,
@@ -445,6 +448,42 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796648308,
+   "strat": "S4",
+   "symbol": "US500",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796647500,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 7275.5,
+   "sl": 7315.61429,
+   "tp1": 7215.32857,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1796648308,
+   "strat": "S4",
+   "symbol": "US100",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796647500,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 26641.75,
+   "sl": 26900.55536,
+   "tp1": 26253.54196,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -462,5 +501,7 @@
  "S4|US500|LONG": 1796636598.882195,
  "S4|US100|LONG": 1796636598.882195,
  "S4|USOIL|SHORT": 1796636598.882195,
- "S4|XCUUSD|SHORT": 1796640923.7886624
+ "S4|XCUUSD|SHORT": 1796640923.7886624,
+ "S4|US500|SHORT": 1796648308.0652854,
+ "S4|US100|SHORT": 1796648308.0652854
 }
