@@ -328,6 +328,24 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796620105,
+   "strat": "S4",
+   "symbol": "DASHUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796619600,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 29.91,
+   "sl": 29.4855,
+   "tp1": 30.54675,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -335,7 +353,7 @@
  "ETHUSD|SHORT": 1796463571.903658,
  "BTCUSD|SHORT": 1796540168.1818109,
  "S2|LTCUSD|SHORT": 1796491973.471192,
- "S4|DASHUSD|LONG": 1796544738.105401,
+ "S4|DASHUSD|LONG": 1796620105.0932658,
  "S4|BTCUSD|SHORT": 1796512468.2777503,
  "S5|BTCUSD|SHORT": 1796512468.2777503,
  "SOLUSD|SHORT": 1796515036.7770543,
