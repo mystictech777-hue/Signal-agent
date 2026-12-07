@@ -346,6 +346,24 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796624887,
+   "strat": "S4",
+   "symbol": "XRPUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796624100,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 0.7914,
+   "sl": 0.77703,
+   "tp1": 0.81296,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -359,5 +377,5 @@
  "SOLUSD|SHORT": 1796515036.7770543,
  "S3|DASHUSD|SHORT": 1796518539.5590656,
  "S4|SOLUSD|LONG": 1796611446.932702,
- "S4|XRPUSD|LONG": 1796587349.8618586
+ "S4|XRPUSD|LONG": 1796624887.7788007
 }
