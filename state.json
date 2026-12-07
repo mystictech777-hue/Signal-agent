@@ -405,7 +405,10 @@
    "tp1": 27122.49821,
    "tp2": null,
    "single": true,
-   "hold": 96
+   "hold": 96,
+   "res": "SL",
+   "R": -1.0,
+   "done_t": 1796640928
   },
   {
    "t": 1796636598,
@@ -421,6 +424,24 @@
    "entry": 83.85,
    "sl": 84.89086,
    "tp1": 82.28871,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1796640923,
+   "strat": "S4",
+   "symbol": "XCUUSD",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796640300,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 5.599,
+   "sl": 5.63261,
+   "tp1": 5.54858,
    "tp2": null,
    "single": true,
    "hold": 96
@@ -440,5 +461,6 @@
  "S4|XRPUSD|LONG": 1796624887.7788007,
  "S4|US500|LONG": 1796636598.882195,
  "S4|US100|LONG": 1796636598.882195,
- "S4|USOIL|SHORT": 1796636598.882195
+ "S4|USOIL|SHORT": 1796636598.882195,
+ "S4|XCUUSD|SHORT": 1796640923.7886624
 }
