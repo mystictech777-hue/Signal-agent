@@ -474,7 +474,10 @@
    "tp1": 7215.32857,
    "tp2": null,
    "single": true,
-   "hold": 96
+   "hold": 96,
+   "res": "TP1 (єдина ціль)",
+   "R": 1.5,
+   "done_t": 1796669058
   },
   {
    "t": 1796648308,
@@ -528,6 +531,27 @@
    "tp1": 0.77069,
    "tp2": null,
    "single": true,
+   "hold": 96,
+   "res": "SL",
+   "R": -1.0,
+   "done_t": 1796669066
+  },
+  {
+   "t": 1796669051,
+   "strat": "S4",
+   "symbol": "DASHUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796668200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 30.11,
+   "sl": 29.61793,
+   "tp1": 30.84811,
+   "tp2": null,
+   "single": true,
    "hold": 96
   }
  ],
@@ -536,7 +560,7 @@
  "ETHUSD|SHORT": 1796463571.903658,
  "BTCUSD|SHORT": 1796540168.1818109,
  "S2|LTCUSD|SHORT": 1796491973.471192,
- "S4|DASHUSD|LONG": 1796620105.0932658,
+ "S4|DASHUSD|LONG": 1796669051.2449636,
  "S4|BTCUSD|SHORT": 1796512468.2777503,
  "S5|BTCUSD|SHORT": 1796512468.2777503,
  "SOLUSD|SHORT": 1796515036.7770543,
