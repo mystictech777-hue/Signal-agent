@@ -676,6 +676,24 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796732085,
+   "strat": "S4",
+   "symbol": "US30",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796731200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 50540.0,
+   "sl": 50466.82143,
+   "tp1": 50649.76786,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -699,5 +717,6 @@
  "S4|ETHUSD|SHORT": 1796699342.3161616,
  "S4|XRPUSD|SHORT": 1796665413.0169737,
  "S4|DASHUSD|SHORT": 1796682927.8150218,
- "S4|LTCUSD|LONG": 1796716573.5275645
+ "S4|LTCUSD|LONG": 1796716573.5275645,
+ "S4|US30|LONG": 1796732085.7653902
 }
