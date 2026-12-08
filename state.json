@@ -637,6 +637,24 @@
    "res": "SL",
    "R": -1.0,
    "done_t": 1796707806
+  },
+  {
+   "t": 1796716573,
+   "strat": "S4",
+   "symbol": "LTCUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796715900,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 35.735,
+   "sl": 35.54882,
+   "tp1": 36.01427,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -659,5 +677,6 @@
  "S4|US100|SHORT": 1796648308.0652854,
  "S4|ETHUSD|SHORT": 1796699342.3161616,
  "S4|XRPUSD|SHORT": 1796665413.0169737,
- "S4|DASHUSD|SHORT": 1796682927.8150218
+ "S4|DASHUSD|SHORT": 1796682927.8150218,
+ "S4|LTCUSD|LONG": 1796716573.5275645
 }
