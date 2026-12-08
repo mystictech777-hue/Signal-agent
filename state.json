@@ -613,6 +613,24 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796699342,
+   "strat": "S4",
+   "symbol": "ETHUSD",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796698800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1426.0,
+   "sl": 1443.98307,
+   "tp1": 1399.0254,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -633,7 +651,7 @@
  "S4|XCUUSD|SHORT": 1796640923.7886624,
  "S4|US500|SHORT": 1796648308.0652854,
  "S4|US100|SHORT": 1796648308.0652854,
- "S4|ETHUSD|SHORT": 1796661723.395174,
+ "S4|ETHUSD|SHORT": 1796699342.3161616,
  "S4|XRPUSD|SHORT": 1796665413.0169737,
  "S4|DASHUSD|SHORT": 1796682927.8150218
 }
