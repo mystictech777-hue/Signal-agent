@@ -787,11 +787,27 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796766397,
+   "symbol": "ETHUSD",
+   "side": "SHORT",
+   "grade": "B",
+   "order": "MARKET",
+   "bar_t": 1796766300,
+   "score": 85,
+   "ext": 0.14,
+   "pos": 0.4,
+   "entry": 1434.79004,
+   "sl": 1445.13505,
+   "tp1": 1417.46325,
+   "tp2": null,
+   "single": true
   }
  ],
  "US500|LONG": 1796204615.0499804,
  "EURUSD|SHORT": 1796228897.751412,
- "ETHUSD|SHORT": 1796463571.903658,
+ "ETHUSD|SHORT": 1796766397.9485767,
  "BTCUSD|SHORT": 1796540168.1818109,
  "S2|LTCUSD|SHORT": 1796491973.471192,
  "S4|DASHUSD|LONG": 1796669051.2449636,
