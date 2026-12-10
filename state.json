@@ -932,7 +932,10 @@
    "tp1": 52331.37061,
    "tp2": null,
    "single": true,
-   "hold": 96
+   "hold": 96,
+   "res": "SL",
+   "R": -1.0,
+   "done_t": 1796870777
   },
   {
    "t": 1796846857,
@@ -969,6 +972,24 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1796870775,
+   "strat": "S4",
+   "symbol": "BTCUSD",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796870700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 48855.12891,
+   "sl": 49880.69032,
+   "tp1": 47316.78679,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -977,7 +998,7 @@
  "BTCUSD|SHORT": 1796540168.1818109,
  "S2|LTCUSD|SHORT": 1796491973.471192,
  "S4|DASHUSD|LONG": 1796846857.0146232,
- "S4|BTCUSD|SHORT": 1796782943.2731001,
+ "S4|BTCUSD|SHORT": 1796870775.1949863,
  "S5|BTCUSD|SHORT": 1796512468.2777503,
  "SOLUSD|SHORT": 1796515036.7770543,
  "S3|DASHUSD|SHORT": 1796724209.9357233,
