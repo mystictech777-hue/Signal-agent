@@ -1048,6 +1048,42 @@
    "tp1": 7149.34464,
    "tp2": 6987.09464,
    "single": false
+  },
+  {
+   "t": 1796899189,
+   "strat": "S4",
+   "symbol": "USOIL",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1796897700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 82.6,
+   "sl": 81.5785,
+   "tp1": 84.13225,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1796899189,
+   "strat": "S3",
+   "symbol": "USDCAD",
+   "side": "LONG",
+   "grade": "S3",
+   "order": "MARKET",
+   "bar_t": 1796898600,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1.43167,
+   "sl": 1.42887,
+   "tp1": 1.43727,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1075,5 +1111,7 @@
  "S4|US30|LONG": 1796732085.7653902,
  "S4|XAGUSD|LONG": 1796741186.875382,
  "S4|BTCUSD|LONG": 1796846857.0146232,
- "US500|SHORT": 1796892478.0440655
+ "US500|SHORT": 1796892478.0440655,
+ "S4|USOIL|LONG": 1796899189.9753888,
+ "S3|USDCAD|LONG": 1796899189.9753888
 }
