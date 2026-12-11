@@ -1329,7 +1329,10 @@
    "tp1": 49779.86786,
    "tp2": null,
    "single": true,
-   "hold": 96
+   "hold": 96,
+   "res": "SL",
+   "R": -1.0,
+   "done_t": 1797024069
   },
   {
    "t": 1797004071,
@@ -1405,6 +1408,42 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1797024054,
+   "strat": "S4",
+   "symbol": "BTCUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1797023700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 46698.46094,
+   "sl": 46370.99746,
+   "tp1": 47189.65615,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797024054,
+   "strat": "S2",
+   "symbol": "US30",
+   "side": "SHORT",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1797022800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 49110.0,
+   "sl": 49542.03571,
+   "tp1": 48245.92857,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1431,10 +1470,11 @@
  "S4|LTCUSD|LONG": 1796998243.33594,
  "S4|US30|LONG": 1797004071.596814,
  "S4|XAGUSD|LONG": 1796741186.875382,
- "S4|BTCUSD|LONG": 1796846857.0146232,
+ "S4|BTCUSD|LONG": 1797024054.8369422,
  "US500|SHORT": 1796892478.0440655,
  "S4|USOIL|LONG": 1796899189.9753888,
  "S3|USDCAD|LONG": 1796899189.9753888,
  "S4|US30|SHORT": 1796905113.119134,
- "S4|SOLUSD|SHORT": 1797019595.059275
+ "S4|SOLUSD|SHORT": 1797019595.059275,
+ "S2|US30|SHORT": 1797024054.8369422
 }
