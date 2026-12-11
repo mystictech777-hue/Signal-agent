@@ -1369,6 +1369,42 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1797019595,
+   "strat": "S4",
+   "symbol": "ETHUSD",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1797019200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1440.23999,
+   "sl": 1448.59185,
+   "tp1": 1427.7122,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797019595,
+   "strat": "S4",
+   "symbol": "SOLUSD",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1797019200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 56.02,
+   "sl": 56.95214,
+   "tp1": 54.62179,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1389,7 +1425,7 @@
  "S4|XCUUSD|SHORT": 1796640923.7886624,
  "S4|US500|SHORT": 1796979904.5599144,
  "S4|US100|SHORT": 1796648308.0652854,
- "S4|ETHUSD|SHORT": 1796973112.2097867,
+ "S4|ETHUSD|SHORT": 1797019595.059275,
  "S4|XRPUSD|SHORT": 1796961375.1688561,
  "S4|DASHUSD|SHORT": 1797004071.596814,
  "S4|LTCUSD|LONG": 1796998243.33594,
@@ -1400,5 +1436,5 @@
  "S4|USOIL|LONG": 1796899189.9753888,
  "S3|USDCAD|LONG": 1796899189.9753888,
  "S4|US30|SHORT": 1796905113.119134,
- "S4|SOLUSD|SHORT": 1796961375.1688561
+ "S4|SOLUSD|SHORT": 1797019595.059275
 }
