@@ -1453,6 +1453,24 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797048833,
+   "strat": "S4",
+   "symbol": "LTCUSD",
+   "side": "SHORT",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1797048000,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 37.849,
+   "sl": 38.38128,
+   "tp1": 37.05058,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1485,5 +1503,6 @@
  "S3|USDCAD|LONG": 1796899189.9753888,
  "S4|US30|SHORT": 1796905113.119134,
  "S4|SOLUSD|SHORT": 1797019595.059275,
- "S2|US30|SHORT": 1797024054.8369422
+ "S2|US30|SHORT": 1797024054.8369422,
+ "S4|LTCUSD|SHORT": 1797048833.0032208
 }
