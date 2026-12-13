@@ -1558,6 +1558,42 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797123372,
+   "strat": "S4",
+   "symbol": "ETHUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1797122700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1462.78003,
+   "sl": 1456.85495,
+   "tp1": 1471.66765,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797123372,
+   "strat": "S4",
+   "symbol": "LTCUSD",
+   "side": "LONG",
+   "grade": "S4",
+   "order": "MARKET",
+   "bar_t": 1797122700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 40.267,
+   "sl": 39.59258,
+   "tp1": 41.27863,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1581,7 +1617,7 @@
  "S4|ETHUSD|SHORT": 1797019595.059275,
  "S4|XRPUSD|SHORT": 1796961375.1688561,
  "S4|DASHUSD|SHORT": 1797070272.48287,
- "S4|LTCUSD|LONG": 1797054491.0407274,
+ "S4|LTCUSD|LONG": 1797123372.41838,
  "S4|US30|LONG": 1797004071.596814,
  "S4|XAGUSD|LONG": 1796741186.875382,
  "S4|BTCUSD|LONG": 1797024054.8369422,
@@ -1592,5 +1628,6 @@
  "S4|SOLUSD|SHORT": 1797019595.059275,
  "S2|US30|SHORT": 1797024054.8369422,
  "S4|LTCUSD|SHORT": 1797048833.0032208,
- "S2|LTCUSD|LONG": 1797074321.935708
+ "S2|LTCUSD|LONG": 1797074321.935708,
+ "S4|ETHUSD|LONG": 1797123372.41838
 }
