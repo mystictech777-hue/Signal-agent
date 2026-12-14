@@ -1758,6 +1758,24 @@
    "tp1": 75.73321,
    "tp2": null,
    "single": true
+  },
+  {
+   "t": 1797282781,
+   "strat": "S2",
+   "symbol": "USOIL",
+   "side": "SHORT",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1797282000,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 77.44,
+   "sl": 78.5245,
+   "tp1": 75.271,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1797,5 +1815,6 @@
  "S2|USDCHF|LONG": 1797241493.9047651,
  "S2|NZDUSD|SHORT": 1797254608.6844306,
  "S5|USDCHF|LONG": 1797262030.0304976,
- "USOIL|SHORT": 1797278326.6966527
+ "USOIL|SHORT": 1797278326.6966527,
+ "S2|USOIL|SHORT": 1797282781.3509717
 }
