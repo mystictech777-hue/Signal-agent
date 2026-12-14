@@ -1705,12 +1705,46 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797262030,
+   "symbol": "BTCUSD",
+   "side": "SHORT",
+   "grade": "A+",
+   "order": "MARKET",
+   "bar_t": 1797261300,
+   "score": 100,
+   "ext": 1.27,
+   "pos": 0.51,
+   "entry": 46839.41016,
+   "sl": 47105.65039,
+   "tp1": 46404.46289,
+   "tp2": 46202.2832,
+   "single": false
+  },
+  {
+   "t": 1797262030,
+   "strat": "S5",
+   "symbol": "USDCHF",
+   "side": "LONG",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797261300,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 0.86679,
+   "sl": 0.86393,
+   "tp1": 0.87252,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
  "EURUSD|SHORT": 1796228897.751412,
  "ETHUSD|SHORT": 1796800138.1833925,
- "BTCUSD|SHORT": 1796540168.1818109,
+ "BTCUSD|SHORT": 1797262030.0304976,
  "S2|LTCUSD|SHORT": 1796491973.471192,
  "S4|DASHUSD|LONG": 1797014257.1766913,
  "S4|BTCUSD|SHORT": 1796973112.2097867,
@@ -1742,5 +1776,6 @@
  "S2|LTCUSD|LONG": 1797074321.935708,
  "S4|ETHUSD|LONG": 1797123372.41838,
  "S2|USDCHF|LONG": 1797241493.9047651,
- "S2|NZDUSD|SHORT": 1797254608.6844306
+ "S2|NZDUSD|SHORT": 1797254608.6844306,
+ "S5|USDCHF|LONG": 1797262030.0304976
 }
