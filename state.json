@@ -1687,6 +1687,24 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797254608,
+   "strat": "S2",
+   "symbol": "NZDUSD",
+   "side": "SHORT",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1797254100,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 0.53694,
+   "sl": 0.53837,
+   "tp1": 0.53409,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1723,5 +1741,6 @@
  "S4|LTCUSD|SHORT": 1797165833.2995226,
  "S2|LTCUSD|LONG": 1797074321.935708,
  "S4|ETHUSD|LONG": 1797123372.41838,
- "S2|USDCHF|LONG": 1797241493.9047651
+ "S2|USDCHF|LONG": 1797241493.9047651,
+ "S2|NZDUSD|SHORT": 1797254608.6844306
 }
