@@ -1794,6 +1794,42 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797335386,
+   "strat": "S5",
+   "symbol": "USDJPY",
+   "side": "LONG",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797335100,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 161.938,
+   "sl": 161.75543,
+   "tp1": 162.30314,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797335386,
+   "strat": "S5",
+   "symbol": "USDCHF",
+   "side": "LONG",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797335100,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 0.86862,
+   "sl": 0.8659,
+   "tp1": 0.87405,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1832,8 +1868,9 @@
  "S4|ETHUSD|LONG": 1797123372.41838,
  "S2|USDCHF|LONG": 1797241493.9047651,
  "S2|NZDUSD|SHORT": 1797254608.6844306,
- "S5|USDCHF|LONG": 1797262030.0304976,
+ "S5|USDCHF|LONG": 1797335386.7433968,
  "USOIL|SHORT": 1797278326.6966527,
  "S2|USOIL|SHORT": 1797282781.3509717,
- "S2|ETHUSD|SHORT": 1797322173.8204432
+ "S2|ETHUSD|SHORT": 1797322173.8204432,
+ "S5|USDJPY|LONG": 1797335386.7433968
 }
