@@ -1881,6 +1881,24 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797402123,
+   "strat": "S5",
+   "symbol": "XRPUSD",
+   "side": "SHORT",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797401700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 0.7391,
+   "sl": 0.74951,
+   "tp1": 0.71827,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1925,5 +1943,6 @@
  "S2|ETHUSD|SHORT": 1797322173.8204432,
  "S5|USDJPY|LONG": 1797335386.7433968,
  "S3|JP225|SHORT": 1797388607.8460703,
- "S2|XRPUSD|SHORT": 1797388607.8460703
+ "S2|XRPUSD|SHORT": 1797388607.8460703,
+ "S5|XRPUSD|SHORT": 1797402123.8337884
 }
