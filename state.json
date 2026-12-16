@@ -1845,6 +1845,42 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1797388607,
+   "strat": "S3",
+   "symbol": "JP225",
+   "side": "SHORT",
+   "grade": "S3",
+   "order": "MARKET",
+   "bar_t": 1797387300,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 57485.30078,
+   "sl": 58420.30628,
+   "tp1": 55615.28979,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797388607,
+   "strat": "S2",
+   "symbol": "XRPUSD",
+   "side": "SHORT",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1797388200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 0.7434,
+   "sl": 0.76067,
+   "tp1": 0.70886,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1887,5 +1923,7 @@
  "USOIL|SHORT": 1797278326.6966527,
  "S2|USOIL|SHORT": 1797282781.3509717,
  "S2|ETHUSD|SHORT": 1797322173.8204432,
- "S5|USDJPY|LONG": 1797335386.7433968
+ "S5|USDJPY|LONG": 1797335386.7433968,
+ "S3|JP225|SHORT": 1797388607.8460703,
+ "S2|XRPUSD|SHORT": 1797388607.8460703
 }
