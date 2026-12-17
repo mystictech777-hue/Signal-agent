@@ -1914,6 +1914,56 @@
    "res": "TP1 (єдина ціль)",
    "R": 2.0,
    "done_t": 1797443127
+  },
+  {
+   "t": 1797496207,
+   "symbol": "XAUUSD",
+   "side": "SHORT",
+   "grade": "B",
+   "order": "MARKET",
+   "bar_t": 1797495300,
+   "score": 75,
+   "ext": -1.26,
+   "pos": 0.24,
+   "entry": 3692.30005,
+   "sl": 3707.66561,
+   "tp1": 3674.64433,
+   "tp2": 3663.64433,
+   "single": false
+  },
+  {
+   "t": 1797496207,
+   "strat": "S3",
+   "symbol": "GBPUSD",
+   "side": "SHORT",
+   "grade": "S3",
+   "order": "MARKET",
+   "bar_t": 1797495300,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1.27673,
+   "sl": 1.27743,
+   "tp1": 1.27534,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797496207,
+   "symbol": "GBPUSD",
+   "side": "SHORT",
+   "grade": "A+",
+   "order": "MARKET",
+   "bar_t": 1797495300,
+   "score": 90,
+   "ext": -0.96,
+   "pos": 0.11,
+   "entry": 1.27665,
+   "sl": 1.27726,
+   "tp1": 1.27303,
+   "tp2": null,
+   "single": true
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -1959,5 +2009,8 @@
  "S5|USDJPY|LONG": 1797335386.7433968,
  "S3|JP225|SHORT": 1797388607.8460703,
  "S2|XRPUSD|SHORT": 1797388607.8460703,
- "S5|XRPUSD|SHORT": 1797402123.8337884
+ "S5|XRPUSD|SHORT": 1797402123.8337884,
+ "XAUUSD|SHORT": 1797496207.3243358,
+ "S3|GBPUSD|SHORT": 1797496207.3243358,
+ "GBPUSD|SHORT": 1797496207.3243358
 }
