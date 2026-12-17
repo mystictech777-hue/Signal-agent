@@ -1976,6 +1976,24 @@
    "res": "SL",
    "R": -1.0,
    "done_t": 1797499334
+  },
+  {
+   "t": 1797518345,
+   "strat": "S3",
+   "symbol": "EURUSD",
+   "side": "SHORT",
+   "grade": "S3",
+   "order": "MARKET",
+   "bar_t": 1797517800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1.07009,
+   "sl": 1.07166,
+   "tp1": 1.06696,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2024,5 +2042,6 @@
  "S5|XRPUSD|SHORT": 1797402123.8337884,
  "XAUUSD|SHORT": 1797496207.3243358,
  "S3|GBPUSD|SHORT": 1797496207.3243358,
- "GBPUSD|SHORT": 1797496207.3243358
+ "GBPUSD|SHORT": 1797496207.3243358,
+ "S3|EURUSD|SHORT": 1797518345.6454659
 }
