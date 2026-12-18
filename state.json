@@ -2069,6 +2069,27 @@
    "tp1": 5.42787,
    "tp2": null,
    "single": true,
+   "hold": 96,
+   "res": "TP1 (єдина ціль)",
+   "R": 2.0,
+   "done_t": 1797608764
+  },
+  {
+   "t": 1797608748,
+   "strat": "S3",
+   "symbol": "LTCUSD",
+   "side": "LONG",
+   "grade": "S3",
+   "order": "MARKET",
+   "bar_t": 1797608700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 40.5,
+   "sl": 40.05498,
+   "tp1": 41.39005,
+   "tp2": null,
+   "single": true,
    "hold": 96
   }
  ],
@@ -2122,5 +2143,6 @@
  "S3|EURUSD|SHORT": 1797518345.6454659,
  "S2|ETHUSD|LONG": 1797593467.4829414,
  "S5|US100|LONG": 1797596262.5813744,
- "S3|XCUUSD|SHORT": 1797596262.5813744
+ "S3|XCUUSD|SHORT": 1797596262.5813744,
+ "S3|LTCUSD|LONG": 1797608748.2836266
 }
