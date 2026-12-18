@@ -2016,6 +2016,24 @@
    "res": "SL",
    "R": -1.0,
    "done_t": 1797537580
+  },
+  {
+   "t": 1797593467,
+   "strat": "S2",
+   "symbol": "ETHUSD",
+   "side": "LONG",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1797593400,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1438.97998,
+   "sl": 1411.36351,
+   "tp1": 1494.21292,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2065,5 +2083,6 @@
  "XAUUSD|SHORT": 1797496207.3243358,
  "S3|GBPUSD|SHORT": 1797496207.3243358,
  "GBPUSD|SHORT": 1797496207.3243358,
- "S3|EURUSD|SHORT": 1797518345.6454659
+ "S3|EURUSD|SHORT": 1797518345.6454659,
+ "S2|ETHUSD|LONG": 1797593467.4829414
 }
