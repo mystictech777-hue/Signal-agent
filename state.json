@@ -2034,6 +2034,42 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797596262,
+   "strat": "S5",
+   "symbol": "US100",
+   "side": "LONG",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797595200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 27582.0,
+   "sl": 27459.40714,
+   "tp1": 27827.18571,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797596262,
+   "strat": "S3",
+   "symbol": "XCUUSD",
+   "side": "SHORT",
+   "grade": "S3",
+   "order": "MARKET",
+   "bar_t": 1797595200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 5.45,
+   "sl": 5.46106,
+   "tp1": 5.42787,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2084,5 +2120,7 @@
  "S3|GBPUSD|SHORT": 1797496207.3243358,
  "GBPUSD|SHORT": 1797496207.3243358,
  "S3|EURUSD|SHORT": 1797518345.6454659,
- "S2|ETHUSD|LONG": 1797593467.4829414
+ "S2|ETHUSD|LONG": 1797593467.4829414,
+ "S5|US100|LONG": 1797596262.5813744,
+ "S3|XCUUSD|SHORT": 1797596262.5813744
 }
