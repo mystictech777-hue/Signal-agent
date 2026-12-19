@@ -2118,6 +2118,24 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797644344,
+   "strat": "S2",
+   "symbol": "DASHUSD",
+   "side": "LONG",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1797643800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 29.08,
+   "sl": 28.289,
+   "tp1": 30.662,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2172,5 +2190,6 @@
  "S5|US100|LONG": 1797596262.5813744,
  "S3|XCUUSD|SHORT": 1797596262.5813744,
  "S3|LTCUSD|LONG": 1797608748.2836266,
- "S2|USOIL|LONG": 1797620718.3425722
+ "S2|USOIL|LONG": 1797620718.3425722,
+ "S2|DASHUSD|LONG": 1797644344.3753493
 }
