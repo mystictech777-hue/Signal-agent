@@ -2136,6 +2136,58 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1797716669,
+   "strat": "S5",
+   "symbol": "ETHUSD",
+   "side": "LONG",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797715800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1561.40002,
+   "sl": 1533.66502,
+   "tp1": 1616.87003,
+   "tp2": null,
+   "single": true,
+   "hold": 96
+  },
+  {
+   "t": 1797716669,
+   "symbol": "ETHUSD",
+   "side": "LONG",
+   "grade": "A",
+   "order": "MARKET",
+   "bar_t": 1797715800,
+   "score": 75,
+   "ext": -0.39,
+   "pos": 0.89,
+   "entry": 1555.66003,
+   "sl": 1538.54052,
+   "tp1": 1658.89507,
+   "tp2": 1687.41509,
+   "single": false
+  },
+  {
+   "t": 1797716669,
+   "strat": "S5",
+   "symbol": "SOLUSD",
+   "side": "LONG",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797715800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 60.3,
+   "sl": 59.50643,
+   "tp1": 61.88714,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2191,5 +2243,8 @@
  "S3|XCUUSD|SHORT": 1797596262.5813744,
  "S3|LTCUSD|LONG": 1797608748.2836266,
  "S2|USOIL|LONG": 1797620718.3425722,
- "S2|DASHUSD|LONG": 1797644344.3753493
+ "S2|DASHUSD|LONG": 1797644344.3753493,
+ "S5|ETHUSD|LONG": 1797716669.7259562,
+ "ETHUSD|LONG": 1797716669.7259562,
+ "S5|SOLUSD|LONG": 1797716669.7259562
 }
