@@ -2293,6 +2293,24 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1797877025,
+   "strat": "S5",
+   "symbol": "XCUUSD",
+   "side": "LONG",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797876000,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 5.4865,
+   "sl": 5.46519,
+   "tp1": 5.52913,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2355,5 +2373,6 @@
  "SOLUSD|LONG": 1797771515.092131,
  "S5|EURUSD|SHORT": 1797841749.9061267,
  "USOIL|LONG": 1797852505.3412552,
- "S5|GBPUSD|SHORT": 1797869651.1624534
+ "S5|GBPUSD|SHORT": 1797869651.1624534,
+ "S5|XCUUSD|LONG": 1797877025.9036088
 }
