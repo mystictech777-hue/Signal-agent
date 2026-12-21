@@ -2238,6 +2238,24 @@
    "res": "TP2",
    "R": 1.8,
    "done_t": 1797774552
+  },
+  {
+   "t": 1797841749,
+   "strat": "S5",
+   "symbol": "EURUSD",
+   "side": "SHORT",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797840900,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1.06815,
+   "sl": 1.06904,
+   "tp1": 1.06636,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2297,5 +2315,6 @@
  "S5|ETHUSD|LONG": 1797716669.7259562,
  "ETHUSD|LONG": 1797716669.7259562,
  "S5|SOLUSD|LONG": 1797716669.7259562,
- "SOLUSD|LONG": 1797771515.092131
+ "SOLUSD|LONG": 1797771515.092131,
+ "S5|EURUSD|SHORT": 1797841749.9061267
 }
