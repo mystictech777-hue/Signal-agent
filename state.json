@@ -2275,6 +2275,24 @@
    "tp1": 81.38636,
    "tp2": 82.08635,
    "single": false
+  },
+  {
+   "t": 1797869651,
+   "strat": "S5",
+   "symbol": "GBPUSD",
+   "side": "SHORT",
+   "grade": "S5",
+   "order": "MARKET",
+   "bar_t": 1797868800,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 1.27825,
+   "sl": 1.28044,
+   "tp1": 1.27388,
+   "tp2": null,
+   "single": true,
+   "hold": 96
   }
  ],
  "US500|LONG": 1796204615.0499804,
@@ -2336,5 +2354,6 @@
  "S5|SOLUSD|LONG": 1797716669.7259562,
  "SOLUSD|LONG": 1797771515.092131,
  "S5|EURUSD|SHORT": 1797841749.9061267,
- "USOIL|LONG": 1797852505.3412552
+ "USOIL|LONG": 1797852505.3412552,
+ "S5|GBPUSD|SHORT": 1797869651.1624534
 }
