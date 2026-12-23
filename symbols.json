@@ -181,5 +181,13 @@
    "USD"
   ],
   "session": true
- }
+ }, 
+  "XAUEUR": {
+    "ticker": "XAUEUR=X",
+    "category": "METALS",
+    "currencies": [
+      "EUR"
+    ],
+    "session": true
+  }
 }
