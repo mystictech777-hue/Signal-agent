@@ -25,7 +25,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MIN_GRADE: B 
-          EXTRA_STRATS: "S1,S2,S3,S5"
+          EXTRA_STRATS: "S1,S2,S3"
       - name: Save state
         run: |
           git config user.name "signal-bot"
