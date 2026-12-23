@@ -2477,6 +2477,24 @@
    "tp2": null,
    "single": true,
    "hold": 96
+  },
+  {
+   "t": 1798055055,
+   "strat": "S2",
+   "symbol": "SOLUSD",
+   "side": "LONG",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1798054200,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 59.23,
+   "sl": 57.854,
+   "tp1": 61.982,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1797886266.185669,
@@ -2545,5 +2563,6 @@
  "US100|LONG": 1797886266.185669,
  "S5|US30|LONG": 1797943332.7082863,
  "AUDUSD|LONG": 1798042843.069321,
- "S3|USDJPY|SHORT": 1798052361.2069564
+ "S3|USDJPY|SHORT": 1798052361.2069564,
+ "S2|SOLUSD|LONG": 1798055055.1254563
 }
