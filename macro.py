@@ -364,7 +364,7 @@ def _f(v, fmt):
     return "н/д" if v is None else format(v, fmt)
 
 
-def digest(c: dict, today: date | None = None) -> str:
+def digest(c: dict, today: date | None = None, extra: str | None = None) -> str:
     today = today or datetime.now(TZ).date()
     m, rg, assets = c["metrics"], c["regime"], c["assets"]
     rd = readiness(today)
@@ -376,6 +376,8 @@ def digest(c: dict, today: date | None = None) -> str:
         nx = outlook(today)
         if nx:
             lines.append(f"Звичайний ринок знову: {nx.strftime('%d.%m')}.")
+    if extra:
+        lines += ["", extra]
     lines += ["", f"🧭 Режим ринку: {rg['name']}", rg["text"]]
     if rg["parts"]:
         lines.append(" · ".join(f"{k}: {v}" for k, v in rg["parts"].items()))

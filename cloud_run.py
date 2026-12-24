@@ -14,6 +14,7 @@ import signal_core as sc
 import tracker
 import cot
 import macro
+import gotobi
 import strategy2
 import strategies_ext as sx
 from signal_agent import analyze_symbol, fmt
@@ -214,10 +215,34 @@ MACRO_CACHE = ROOT / "macro_cache.json"
 
 def macro_line_for(cache, name, side, category):
     try:
-        return macro.signal_line(cache, name, side, category)
+        line = macro.signal_line(cache, name, side, category)
+        if name == "USDJPY":
+            note = gotobi.signal_note()
+            if note:
+                line = f"{line}\n{note}" if line else note
+        return line
     except Exception as ex:
         print("макро-рядок недоступний:", ex)
         return None
+
+
+GOTOBI_LOG = ROOT / "gotobi_log.json"
+
+
+def run_gotobi(dry: bool, force: bool) -> int:
+    """Паперовий форвард-тест Готобі: дописує нові дні в журнал і шле підсумок. Збій не ламає агента."""
+    try:
+        log, text, new = gotobi.run(GOTOBI_LOG, force=force)
+    except Exception as ex:
+        print("gotobi: збій:", ex); return 0
+    if not text:
+        print("gotobi: нових днів Готобі немає"); return 0
+    print(text)
+    if dry:
+        return 0
+    gotobi.save_log(GOTOBI_LOG, log)
+    send_telegram(text)
+    return 0
 
 
 def run_macro(dry: bool, force: bool) -> int:
@@ -228,7 +253,11 @@ def run_macro(dry: bool, force: bool) -> int:
         print("макро: збій оновлення:", ex); return 0
     if not new:
         print("макро: даних немає — кеш не змінено"); return 0
-    text = macro.digest(new)
+    try:
+        extra = gotobi.digest_note()
+    except Exception as ex:
+        print("gotobi: нагадування недоступне:", ex); extra = None
+    text = macro.digest(new, extra=extra)
     print(text)
     if dry:
         return 0
@@ -298,6 +327,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--cot", action="store_true", help="оновити COT (CFTC) і надіслати огляд")
+    ap.add_argument("--gotobi", action="store_true", help="паперовий тест Готобі: оновити журнал і надіслати підсумок")
     ap.add_argument("--macro", action="store_true", help="оновити макро-кеш і надіслати ранковий огляд")
     ap.add_argument("--force", action="store_true", help="з --cot: надіслати огляд, навіть якщо звіт уже був")
     a = ap.parse_args()
@@ -307,6 +337,8 @@ def main():
         return run_cot(a.dry_run, a.force)
     if a.macro:
         return run_macro(a.dry_run, a.force)
+    if a.gotobi:
+        return run_gotobi(a.dry_run, a.force)
     cot_cache = cot.load_cache(COT_CACHE)
     macro_cache = macro.load_cache(MACRO_CACHE)
 
