@@ -1,0 +1,182 @@
+{
+ "updated": "2026-12-24T11:48:12Z",
+ "report_date": "2026-12-21",
+ "contracts": {
+  "GOLD": {
+   "date": "2026-12-21",
+   "net": 105651.0,
+   "index": 38.7,
+   "d_index": -1.1,
+   "d_net": -1978,
+   "n": 159,
+   "name": "Золото",
+   "who": "Managed Money",
+   "code": "088691"
+  },
+  "SILVER": {
+   "date": "2026-12-21",
+   "net": -3097.0,
+   "index": 10.1,
+   "d_index": 2.3,
+   "d_net": 1331,
+   "n": 159,
+   "name": "Срібло",
+   "who": "Managed Money",
+   "code": "084691"
+  },
+  "COPPER": {
+   "date": "2026-12-21",
+   "net": 24131.0,
+   "index": 53.8,
+   "d_index": 0.7,
+   "d_net": 948,
+   "n": 159,
+   "name": "Мідь",
+   "who": "Managed Money",
+   "code": "085692"
+  },
+  "WTI": {
+   "date": "2026-12-21",
+   "net": 9680.0,
+   "index": 16.4,
+   "d_index": 5.9,
+   "d_net": 17355,
+   "n": 159,
+   "name": "Нафта WTI",
+   "who": "Managed Money",
+   "code": "067651"
+  },
+  "EUR": {
+   "date": "2026-12-21",
+   "net": -80125.0,
+   "index": 1.1,
+   "d_index": -2.7,
+   "d_net": -3687,
+   "n": 159,
+   "name": "Євро",
+   "who": "Leveraged Funds",
+   "code": "099741"
+  },
+  "GBP": {
+   "date": "2026-12-21",
+   "net": -1667.0,
+   "index": 10.9,
+   "d_index": 5.1,
+   "d_net": 4882,
+   "n": 159,
+   "name": "Фунт",
+   "who": "Leveraged Funds",
+   "code": "096742"
+  },
+  "JPY": {
+   "date": "2026-12-21",
+   "net": -18220.0,
+   "index": 63.1,
+   "d_index": 1.7,
+   "d_net": 2664,
+   "n": 159,
+   "name": "Єна",
+   "who": "Leveraged Funds",
+   "code": "097741"
+  },
+  "CHF": {
+   "date": "2026-12-21",
+   "net": -13175.0,
+   "index": 35.5,
+   "d_index": 0.2,
+   "d_net": 50,
+   "n": 159,
+   "name": "Франк",
+   "who": "Leveraged Funds",
+   "code": "092741"
+  },
+  "CAD": {
+   "date": "2026-12-21",
+   "net": -52897.0,
+   "index": 55.4,
+   "d_index": 22.7,
+   "d_net": 20549,
+   "n": 159,
+   "name": "CAD",
+   "who": "Leveraged Funds",
+   "code": "090741"
+  },
+  "AUD": {
+   "date": "2026-12-21",
+   "net": 21363.0,
+   "index": 57.3,
+   "d_index": 5.0,
+   "d_net": 5773,
+   "n": 159,
+   "name": "AUD",
+   "who": "Leveraged Funds",
+   "code": "232741"
+  },
+  "NZD": {
+   "date": "2026-12-21",
+   "net": -20052.0,
+   "index": 26.0,
+   "d_index": 6.4,
+   "d_net": 3293,
+   "n": 159,
+   "name": "NZD",
+   "who": "Leveraged Funds",
+   "code": "112741"
+  },
+  "ES": {
+   "date": "2026-12-21",
+   "net": -376183.0,
+   "index": 39.0,
+   "d_index": -61.0,
+   "d_net": -217806,
+   "n": 159,
+   "name": "S&P 500 E-mini",
+   "who": "Leveraged Funds",
+   "code": "13874A"
+  },
+  "NQ": {
+   "date": "2026-12-21",
+   "net": -9957.0,
+   "index": 74.2,
+   "d_index": -6.4,
+   "d_net": -6784,
+   "n": 159,
+   "name": "Nasdaq E-mini",
+   "who": "Leveraged Funds",
+   "code": "209742"
+  },
+  "YM": {
+   "date": "2026-12-21",
+   "net": 7672.0,
+   "index": 72.3,
+   "d_index": 6.2,
+   "d_net": 2817,
+   "n": 159,
+   "name": "Dow E-mini",
+   "who": "Leveraged Funds",
+   "code": "124603"
+  },
+  "BTC": {
+   "date": "2026-12-21",
+   "net": -5273.0,
+   "index": 80.3,
+   "d_index": -11.6,
+   "d_net": -2584,
+   "n": 159,
+   "name": "Bitcoin CME",
+   "who": "Leveraged Funds",
+   "code": "133741"
+  },
+  "ETH": {
+   "date": "2026-12-21",
+   "net": -2291.0,
+   "index": 88.9,
+   "d_index": -8.1,
+   "d_net": -1732,
+   "n": 159,
+   "name": "Ether CME",
+   "who": "Leveraged Funds",
+   "code": "146021"
+  }
+ }
+}
