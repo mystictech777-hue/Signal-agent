@@ -12,6 +12,7 @@ from pathlib import Path
 import pandas as pd
 import signal_core as sc
 import tracker
+import cot
 import strategy2
 import strategies_ext as sx
 from signal_agent import analyze_symbol, fmt
@@ -129,7 +130,7 @@ def news_status(calendar, currencies, now, horizon=2 * 3600):
     return (None,)
 
 
-def message(r: dict, ticker: str, news=(None,), calendar_ok=True) -> str:
+def message(r: dict, ticker: str, news=(None,), calendar_ok=True, cot_line=None) -> str:
     icon = "🟢" if r["signal"] == "LONG" else "🔴"
     risk = r["risk"]
     rr1, rr2 = r["rr"]
@@ -153,6 +154,8 @@ def message(r: dict, ticker: str, news=(None,), calendar_ok=True) -> str:
                   f"Розтягнутість: {r['ext_atr']:.1f} ATR(H1) від SMA20 | позиція в діапазоні H4: {r['range_pos'] * 100:.0f}%"]
     if news and news[0] == "soon":
         lines.append(f"⚠️ Важлива новина через {news[2]} хв: {news[1]} — угоду краще не тримати через неї.")
+    if cot_line:
+        lines.append(cot_line)
     if not calendar_ok:
         lines.append("⚠️ Календар новин недоступний — перевір новини вручну.")
     lines.append(f"Ціни Yahoo ({ticker}) відрізняються від брокера — звір з графіком, спред, ризик ≤1%.")
@@ -170,7 +173,40 @@ def send_telegram(text: str) -> bool:
     return resp.ok
 
 
-def run_extra(name, cfg, frames, latest, now, calendar, state, log, dry, enabled):
+COT_CACHE = ROOT / "cot_cache.json"
+
+
+def cot_line_for(cache, name, side):
+    try:
+        return cot.signal_line(cache, name, side)
+    except Exception as ex:
+        print("COT рядок недоступний:", ex)
+        return None
+
+
+def run_cot(dry: bool, force: bool) -> int:
+    """Оновлює кеш COT і шле огляд у Telegram, якщо вийшов новий звіт (або --force). Нічого не ламає при помилці."""
+    old = cot.load_cache(COT_CACHE)
+    try:
+        new = cot.build_cache()
+    except Exception as ex:
+        print("COT: збій оновлення:", ex); return 0
+    if not new.get("contracts"):
+        print("COT: CFTC не віддав даних — кеш не змінено"); return 0
+    text = cot.digest(new)
+    print(text)
+    fresh = new["report_date"] != old.get("report_date")
+    if dry:
+        return 0
+    cot.save_cache(COT_CACHE, new)
+    if fresh or force:
+        send_telegram(text)
+    else:
+        print(f"COT: звіт {new['report_date']} уже був — огляд не повторюю (--force щоб надіслати)")
+    return 0
+
+
+def run_extra(name, cfg, frames, latest, now, calendar, state, log, dry, enabled, cot_cache=None):
     """Додаткові стратегії S2–S5 (окремі cooldown-ключі, журнал і статистика, мітка «експериментальна»)."""
     ctx = None
     for strat in enabled:
@@ -211,7 +247,8 @@ def run_extra(name, cfg, frames, latest, now, calendar, state, log, dry, enabled
             news = news_status(calendar, set(cfg.get("currencies", ["USD"])), now)
             if news[0] == "block":
                 print(f"  {name} [{strat}]: пропущено — вікно новини ({news[1]})"); continue
-            text = message(r, cfg["ticker"], news, calendar_ok=calendar is not None)
+            text = message(r, cfg["ticker"], news, calendar_ok=calendar is not None,
+                           cot_line=cot_line_for(cot_cache, name, r["signal"]))
             if dry:
                 print(text)
             elif send_telegram(text):
@@ -228,9 +265,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--cot", action="store_true", help="оновити COT (CFTC) і надіслати огляд")
+    ap.add_argument("--force", action="store_true", help="з --cot: надіслати огляд, навіть якщо звіт уже був")
     a = ap.parse_args()
     if a.test:
         send_telegram("✅ Signal agent підключено. Сигнали A/A+ приходитимуть сюди."); return 0
+    if a.cot:
+        return run_cot(a.dry_run, a.force)
+    cot_cache = cot.load_cache(COT_CACHE)
 
     min_grade = os.environ.get("MIN_GRADE", "A")
     cooldown = float(os.environ.get("COOLDOWN_HOURS", "4")) * 3600
@@ -254,7 +296,7 @@ def main():
         if now - latest > CLOSED_AFTER_SEC:
             print(f"{name}: ринок закритий (остання свічка {(now - latest) / 3600:.1f} год тому)"); continue
         if enabled:
-            run_extra(name, cfg, frames, latest, now, calendar, state, log, a.dry_run, enabled)
+            run_extra(name, cfg, frames, latest, now, calendar, state, log, a.dry_run, enabled, cot_cache)
         opts = {"entry_mode": entry_mode, "tp_mode": tp_mode, "vol_min": vol_min, "ext_max": ext_max,
                 "session": bool(cfg.get("session", False))}
         r = analyze_symbol(name, cfg["category"], frames, latest, sc.RR_DEFAULT, opts)
@@ -267,7 +309,8 @@ def main():
         news = news_status(calendar, set(cfg.get("currencies", ["USD"])), now)
         if news[0] == "block":
             print(f"  {name}: сигнал пропущено — вікно важливої новини ({news[1]})"); continue
-        text = message(r, cfg["ticker"], news, calendar_ok=calendar is not None)
+        text = message(r, cfg["ticker"], news, calendar_ok=calendar is not None,
+                       cot_line=cot_line_for(cot_cache, name, r["signal"]))
         if a.dry_run:
             print(text)
         elif send_telegram(text):
