@@ -1,0 +1,29 @@
+{
+ "cost": 1.4,
+ "days": {
+  "2026-12-04": {
+   "long": 3.9,
+   "long_exit": "fix",
+   "sell": -11.4,
+   "sell_exit": "SL"
+  },
+  "2026-12-10": {
+   "long": 6.45,
+   "long_exit": "fix",
+   "sell": 2.85,
+   "sell_exit": "fix"
+  },
+  "2026-12-15": {
+   "long": 14.9,
+   "long_exit": "fix",
+   "sell": 3.5,
+   "sell_exit": "fix"
+  },
+  "2026-12-18": {
+   "long": -8.1,
+   "long_exit": "fix",
+   "sell": 24.2,
+   "sell_exit": "fix"
+  }
+ }
+}
