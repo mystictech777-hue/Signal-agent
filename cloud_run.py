@@ -13,6 +13,7 @@ import pandas as pd
 import signal_core as sc
 import tracker
 import cot
+import macro
 import strategy2
 import strategies_ext as sx
 from signal_agent import analyze_symbol, fmt
@@ -130,7 +131,7 @@ def news_status(calendar, currencies, now, horizon=2 * 3600):
     return (None,)
 
 
-def message(r: dict, ticker: str, news=(None,), calendar_ok=True, cot_line=None) -> str:
+def message(r: dict, ticker: str, news=(None,), calendar_ok=True, cot_line=None, macro_line=None) -> str:
     icon = "🟢" if r["signal"] == "LONG" else "🔴"
     risk = r["risk"]
     rr1, rr2 = r["rr"]
@@ -154,6 +155,8 @@ def message(r: dict, ticker: str, news=(None,), calendar_ok=True, cot_line=None)
                   f"Розтягнутість: {r['ext_atr']:.1f} ATR(H1) від SMA20 | позиція в діапазоні H4: {r['range_pos'] * 100:.0f}%"]
     if news and news[0] == "soon":
         lines.append(f"⚠️ Важлива новина через {news[2]} хв: {news[1]} — угоду краще не тримати через неї.")
+    if macro_line:
+        lines.append(macro_line)
     if cot_line:
         lines.append(cot_line)
     if not calendar_ok:
@@ -206,7 +209,35 @@ def run_cot(dry: bool, force: bool) -> int:
     return 0
 
 
-def run_extra(name, cfg, frames, latest, now, calendar, state, log, dry, enabled, cot_cache=None):
+MACRO_CACHE = ROOT / "macro_cache.json"
+
+
+def macro_line_for(cache, name, side, category):
+    try:
+        return macro.signal_line(cache, name, side, category)
+    except Exception as ex:
+        print("макро-рядок недоступний:", ex)
+        return None
+
+
+def run_macro(dry: bool, force: bool) -> int:
+    """Оновлює макро-кеш і шле ранковий огляд. При збої даних нічого не ламає."""
+    try:
+        new = macro.build_cache()
+    except Exception as ex:
+        print("макро: збій оновлення:", ex); return 0
+    if not new:
+        print("макро: даних немає — кеш не змінено"); return 0
+    text = macro.digest(new)
+    print(text)
+    if dry:
+        return 0
+    macro.save_cache(MACRO_CACHE, new)
+    send_telegram(text)
+    return 0
+
+
+def run_extra(name, cfg, frames, latest, now, calendar, state, log, dry, enabled, cot_cache=None, macro_cache=None):
     """Додаткові стратегії S2–S5 (окремі cooldown-ключі, журнал і статистика, мітка «експериментальна»)."""
     ctx = None
     for strat in enabled:
@@ -248,7 +279,8 @@ def run_extra(name, cfg, frames, latest, now, calendar, state, log, dry, enabled
             if news[0] == "block":
                 print(f"  {name} [{strat}]: пропущено — вікно новини ({news[1]})"); continue
             text = message(r, cfg["ticker"], news, calendar_ok=calendar is not None,
-                           cot_line=cot_line_for(cot_cache, name, r["signal"]))
+                           cot_line=cot_line_for(cot_cache, name, r["signal"]),
+                           macro_line=macro_line_for(macro_cache, name, r["signal"], cfg.get("category")))
             if dry:
                 print(text)
             elif send_telegram(text):
@@ -266,13 +298,17 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--cot", action="store_true", help="оновити COT (CFTC) і надіслати огляд")
+    ap.add_argument("--macro", action="store_true", help="оновити макро-кеш і надіслати ранковий огляд")
     ap.add_argument("--force", action="store_true", help="з --cot: надіслати огляд, навіть якщо звіт уже був")
     a = ap.parse_args()
     if a.test:
         send_telegram("✅ Signal agent підключено. Сигнали A/A+ приходитимуть сюди."); return 0
     if a.cot:
         return run_cot(a.dry_run, a.force)
+    if a.macro:
+        return run_macro(a.dry_run, a.force)
     cot_cache = cot.load_cache(COT_CACHE)
+    macro_cache = macro.load_cache(MACRO_CACHE)
 
     min_grade = os.environ.get("MIN_GRADE", "A")
     cooldown = float(os.environ.get("COOLDOWN_HOURS", "4")) * 3600
@@ -296,7 +332,7 @@ def main():
         if now - latest > CLOSED_AFTER_SEC:
             print(f"{name}: ринок закритий (остання свічка {(now - latest) / 3600:.1f} год тому)"); continue
         if enabled:
-            run_extra(name, cfg, frames, latest, now, calendar, state, log, a.dry_run, enabled, cot_cache)
+            run_extra(name, cfg, frames, latest, now, calendar, state, log, a.dry_run, enabled, cot_cache, macro_cache)
         opts = {"entry_mode": entry_mode, "tp_mode": tp_mode, "vol_min": vol_min, "ext_max": ext_max,
                 "session": bool(cfg.get("session", False))}
         r = analyze_symbol(name, cfg["category"], frames, latest, sc.RR_DEFAULT, opts)
@@ -310,7 +346,8 @@ def main():
         if news[0] == "block":
             print(f"  {name}: сигнал пропущено — вікно важливої новини ({news[1]})"); continue
         text = message(r, cfg["ticker"], news, calendar_ok=calendar is not None,
-                       cot_line=cot_line_for(cot_cache, name, r["signal"]))
+                       cot_line=cot_line_for(cot_cache, name, r["signal"]),
+                       macro_line=macro_line_for(macro_cache, name, r["signal"], cfg.get("category")))
         if a.dry_run:
             print(text)
         elif send_telegram(text):
