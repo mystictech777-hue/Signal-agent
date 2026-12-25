@@ -2520,6 +2520,24 @@
    "tp1": 0.65405,
    "tp2": null,
    "single": true
+  },
+  {
+   "t": 1798191086,
+   "strat": "S2",
+   "symbol": "BTCUSD",
+   "side": "LONG",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1798191000,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 50137.76172,
+   "sl": 49136.9524,
+   "tp1": 52139.38036,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1797886266.185669,
@@ -2589,5 +2607,6 @@
  "S5|US30|LONG": 1797943332.7082863,
  "AUDUSD|LONG": 1798114140.4266338,
  "S3|USDJPY|SHORT": 1798052361.2069564,
- "S2|SOLUSD|LONG": 1798055055.1254563
+ "S2|SOLUSD|LONG": 1798055055.1254563,
+ "S2|BTCUSD|LONG": 1798191086.358029
 }
