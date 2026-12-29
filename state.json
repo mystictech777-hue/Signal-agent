@@ -2597,9 +2597,25 @@
    "tp2": null,
    "single": true,
    "hold": 192
+  },
+  {
+   "t": 1798551038,
+   "symbol": "US500",
+   "side": "LONG",
+   "grade": "A",
+   "order": "MARKET",
+   "bar_t": 1798550100,
+   "score": 75,
+   "ext": 0.04,
+   "pos": 0.96,
+   "entry": 7477.0,
+   "sl": 7466.40714,
+   "tp1": 7497.15714,
+   "tp2": null,
+   "single": true
   }
  ],
- "US500|LONG": 1798471675.4909382,
+ "US500|LONG": 1798551038.2515442,
  "EURUSD|SHORT": 1797521045.8008876,
  "ETHUSD|SHORT": 1796800138.1833925,
  "BTCUSD|SHORT": 1797262030.0304976,
