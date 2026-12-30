@@ -30,6 +30,12 @@
    "long_exit": "fix",
    "sell": -0.9,
    "sell_exit": "fix"
+  },
+  "2026-12-30": {
+   "long": 2.05,
+   "long_exit": "fix",
+   "sell": -3.75,
+   "sell_exit": "fix"
   }
  }
 }
