@@ -2622,6 +2622,42 @@
    "res": "SL",
    "R": -1.0,
    "done_t": 1798577893
+  },
+  {
+   "t": 1798905532,
+   "strat": "S2",
+   "symbol": "BTCUSD",
+   "side": "SHORT",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1798904700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 46903.51172,
+   "sl": 47243.47927,
+   "tp1": 46223.57662,
+   "tp2": null,
+   "single": true,
+   "hold": 192
+  },
+  {
+   "t": 1798905532,
+   "strat": "S2",
+   "symbol": "SOLUSD",
+   "side": "SHORT",
+   "grade": "S2",
+   "order": "MARKET",
+   "bar_t": 1798904700,
+   "score": 0,
+   "ext": 0,
+   "pos": 0,
+   "entry": 57.11,
+   "sl": 57.80393,
+   "tp1": 55.72215,
+   "tp2": null,
+   "single": true,
+   "hold": 192
   }
  ],
  "US500|LONG": 1798551038.2515442,
@@ -2693,5 +2729,7 @@
  "S3|USDJPY|SHORT": 1798052361.2069564,
  "S2|SOLUSD|LONG": 1798055055.1254563,
  "S2|BTCUSD|LONG": 1798191086.358029,
- "DASHUSD|LONG": 1798231552.3535464
+ "DASHUSD|LONG": 1798231552.3535464,
+ "S2|BTCUSD|SHORT": 1798905532.8621333,
+ "S2|SOLUSD|SHORT": 1798905532.8621333
 }
